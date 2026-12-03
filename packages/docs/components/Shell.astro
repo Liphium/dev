@@ -2,8 +2,21 @@
 import { ClientRouter } from "astro:transitions";
 import "../style.css";
 import Footer from "./Footer.astro";
+import Nav from "./Nav.svelte";
 
 const { title, summary, nav, home } = Astro.props;
+const brandHref = nav.href ?? home;
+const pathWithoutTrailingSlash = (path: string) => path.replace(/\/$/, "");
+
+function isCurrentPage(href: string) {
+	const url = new URL(href, Astro.url);
+	return url.origin === Astro.url.origin && !url.hash
+		&& pathWithoutTrailingSlash(url.pathname) === pathWithoutTrailingSlash(Astro.url.pathname);
+}
+
+const links = nav.links.map(({ name, link }: { name: string; link: string }) => ({
+	name, link, current: isCurrentPage(link),
+}));
 ---
 
 <!doctype html>
@@ -14,21 +27,12 @@ const { title, summary, nav, home } = Astro.props;
 		<meta name="color-scheme" content="dark" />
 		<meta name="description" content={summary} />
 		<title>{title} - {nav.title}</title>
+		{nav.logo && <link rel="icon" href={nav.logo} />}
 		<ClientRouter fallback="swap" />
 	</head>
-	<body class="flex min-h-screen flex-col bg-bg-800">
-		<header class="sticky top-1 z-10 mx-auto max-w-full px-4 py-2">
-			<nav aria-label="Main navigation" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-3xl border-2 border-bg-500 px-4 py-2 font-mono text-sm text-bg-100 backdrop-blur-2xl sm:text-base">
-				<a href={nav.href ?? home} class="flex items-center gap-2 font-bold hover:text-p-blue-100">
-					{nav.logo && <img src={nav.logo} alt="" class="h-5 w-5 rounded-sm" />}
-					{nav.title}
-				</a>
-				{nav.links.map(({ name, link }) => (
-					<a href={link} class="hover:text-p-blue-100">{name}</a>
-				))}
-			</nav>
-		</header>
-		<main class="grow"><slot /></main>
-		<Footer />
+	<body class="bg-bg-800">
+		<Nav title={nav.title} href={brandHref} logo={nav.logo} {links} client:load />
+		<main><slot /></main>
+		<div class="pb-20 lg:pb-0"><Footer /></div>
 	</body>
 </html>

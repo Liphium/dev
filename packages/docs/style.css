@@ -188,6 +188,28 @@ pagefind-input input {
 	caret-color: var(--color-p-blue-100);
 }
 
+/* Keep Pagefind's translated button label available to assistive technology. */
+pagefind-modal .pf-input-clear {
+	font-size: 0 !important;
+}
+
+pagefind-modal .pf-input-clear::before,
+pagefind-modal .pf-input-clear::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	width: 0.875rem;
+	height: 2px;
+	border-radius: 1px;
+	background: currentColor;
+	rotate: 45deg;
+}
+
+pagefind-modal .pf-input-clear::after {
+	rotate: -45deg;
+}
+
 /* Keep client-side navigation as an immediate swap without snapshot animations. */
 html {
 	view-transition-name: none;

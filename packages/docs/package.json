@@ -4,6 +4,7 @@
   "type": "module",
   "exports": {
     ".": "./integration.mjs",
+    "./Nav.svelte": "./components/Nav.svelte",
     "./Footer.astro": "./components/Footer.astro",
     "./style.css": "./style.css"
   },

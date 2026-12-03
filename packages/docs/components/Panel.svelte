@@ -254,7 +254,7 @@
 	class:pointer-events-none={!isSidebarOpen}
 >
 	<div
-		class="fixed inset-y-0 left-0 w-64 max-w-[75vw] bg-bg-800/95 shadow-2xl transform transition-transform duration-300 flex"
+		class="fixed inset-y-0 left-0 w-64 max-w-[75vw] bg-bg-800 transform transition-transform duration-300 flex"
 		class:-translate-x-full={!isSidebarOpen}
 		class:translate-x-0={isSidebarOpen}
 	>
