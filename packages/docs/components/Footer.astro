@@ -1,23 +1,18 @@
 ---
-import { getLangFromUrl, useTranslations } from "../i18n/utils";
-
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-
-let links: {
+const links: {
 	name: string;
 	link: string;
 }[] = [
 	{
-		name: t("footer.ai"),
+		name: "AI Disclosure",
 		link: "https://liphium.com/ai",
 	},
 	{
-		name: t("footer.impressum"),
+		name: "Impressum",
 		link: "https://liphium.com/documents/impressum",
 	},
 	{
-		name: t("footer.terms-and-privacy"),
+		name: "Privacy Policy & Terms of Service",
 		link: "https://liphium.com/documents/terms-and-privacy",
 	},
 ];
@@ -25,12 +20,12 @@ let links: {
 
 <div class="flex flex-row justify-center p-4">
 	<div
-		class="flex flex-wrap gap-4 sm:gap-8 font-mono text-sm sm:text-base justify-center items-center"
+		class="flex flex-wrap gap-4 sm:gap-8 font-mono text-center text-sm sm:text-base justify-center items-center"
 	>
 		<p
 			class="border-b-2 text-bg-100 border-transparent font-bold hover:border-b-2 hover:border-bg-100 transition-colors"
 		>
-			{t("footer.copyright")}
+			Copyright © 2023-2026 Liphium
 		</p>
 		{
 			links.map((link) => (

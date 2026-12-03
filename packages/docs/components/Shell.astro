@@ -1,0 +1,38 @@
+---
+import { ClientRouter } from "astro:transitions";
+import "../style.css";
+import Footer from "./Footer.astro";
+import Nav from "./Nav.svelte";
+
+const { title, summary, nav, home } = Astro.props;
+const brandHref = nav.href ?? home;
+const pathWithoutTrailingSlash = (path: string) => path.replace(/\/$/, "");
+
+function isCurrentPage(href: string) {
+	const url = new URL(href, Astro.url);
+	return url.origin === Astro.url.origin && !url.hash
+		&& pathWithoutTrailingSlash(url.pathname) === pathWithoutTrailingSlash(Astro.url.pathname);
+}
+
+const links = nav.links.map(({ name, link }: { name: string; link: string }) => ({
+	name, link, current: isCurrentPage(link),
+}));
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="color-scheme" content="dark" />
+		<meta name="description" content={summary} />
+		<title>{title} - {nav.title}</title>
+		{nav.logo && <link rel="icon" href={nav.logo} />}
+		<ClientRouter fallback="swap" />
+	</head>
+	<body class="bg-bg-800">
+		<Nav title={nav.title} href={brandHref} logo={nav.logo} {links} client:load />
+		<main><slot /></main>
+		<div class="pb-20 lg:pb-0"><Footer /></div>
+	</body>
+</html>

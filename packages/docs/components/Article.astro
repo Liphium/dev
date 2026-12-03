@@ -1,8 +1,7 @@
 ---
-import PanelWrapper from "./PanelWrapper.astro";
+import Panel from "./Panel.svelte";
 
-const { title, pageTitle, summary, language, linkPrefix, software, sections } =
-	Astro.props;
+const { docsKey, pageTitle, linkPrefix, searchPath, searchBase, sections } = Astro.props;
 ---
 
 <script>
@@ -66,19 +65,20 @@ const { title, pageTitle, summary, language, linkPrefix, software, sections } =
 		});
 	};
 
+	initDocs();
 	document.addEventListener("astro:page-load", initDocs);
 	document.addEventListener("astro:before-swap", () => codeTabsController?.abort());
 </script>
 
-<PanelWrapper
-	title={title}
-	summary={summary}
-	language={language}
-	linkPrefix={linkPrefix}
-	software={software}
-	sections={sections}
->
-	<div data-docs-software={software} class="flex items-center justify-center overflow-x-hidden min-w-0">
+{searchPath && (
+	<>
+		<link rel="stylesheet" href={searchPath + "pagefind-component-ui.css"} />
+		<script is:inline type="module" src={searchPath + "pagefind-component-ui.js"}></script>
+	</>
+)}
+
+<Panel {docsKey} {linkPrefix} {searchPath} {searchBase} {sections} currentPath={Astro.url.pathname} client:load>
+	<div data-docs-software={docsKey} class="flex items-center justify-center overflow-x-hidden min-w-0">
 		<div
 			class="flex flex-col gap-2 font-mono max-w-4xl w-full prose-spec min-w-0"
 		>
@@ -86,7 +86,7 @@ const { title, pageTitle, summary, language, linkPrefix, software, sections } =
 			<slot />
 		</div>
 	</div>
-</PanelWrapper>
+</Panel>
 
 <style is:global>
 	.prose-spec {

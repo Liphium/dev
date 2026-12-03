@@ -1,0 +1,25 @@
+{
+  "name": "@liphium/docs",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./integration.mjs",
+    "./Nav.svelte": "./components/Nav.svelte",
+    "./Footer.astro": "./components/Footer.astro",
+    "./style.css": "./style.css"
+  },
+  "peerDependencies": {
+    "astro": "^7.2.4",
+    "svelte": "^5.56.10"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.2.4",
+    "@astrojs/mdx": "^7.0.7",
+    "@astrojs/svelte": "^9.0.1",
+    "@tailwindcss/vite": "^4.3.3",
+    "pagefind": "^1.5.2",
+    "rehype-pretty-code": "^0.14.5",
+    "rehype-raw": "^7.0.0",
+    "tailwindcss": "^4.3.3"
+  }
+}

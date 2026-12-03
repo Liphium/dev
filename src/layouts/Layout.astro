@@ -1,9 +1,9 @@
 ---
-import "../styles/global.css";
+import "@liphium/docs/style.css";
 import { ClientRouter } from "astro:transitions";
 import favicon from "../assets/favicon.png";
 
-const { language, title, summary, software } = Astro.props;
+const { language, title, summary } = Astro.props;
 ---
 
 <!doctype html>
@@ -24,11 +24,6 @@ const { language, title, summary, software } = Astro.props;
 		<meta property="og:description" content={summary} />
 		<meta content="#00cdf9" data-react-helmet="true" name="theme-color" />
 
-		<!-- Pagefind stuff -->
-		{software && software !== "" && (
-			<link href={`/pagefind/${software}/pagefind-component-ui.css`} rel="stylesheet" />
-			<script src={`/pagefind/${software}/pagefind-component-ui.js`} type="module"></script>
-		)}
 	</head>
 	<body class="bg-bg-800">
 		<slot />
@@ -36,8 +31,6 @@ const { language, title, summary, software } = Astro.props;
 </html>
 
 <script>
-	import type { TransitionBeforeSwapEvent } from "astro:transitions/client";
-
 	const sidebarPositions = new Map<string, number>();
 	const sidebars = () => document.querySelectorAll<HTMLElement>("[data-sidebar-scroll]");
 	const restoreSidebarScroll = () => {
@@ -46,8 +39,7 @@ const { language, title, summary, software } = Astro.props;
 		});
 	};
 
-	document.addEventListener("astro:before-swap", (event) => {
-		(event as TransitionBeforeSwapEvent).viewTransition.skipTransition();
+	document.addEventListener("astro:before-swap", () => {
 		sidebars().forEach((sidebar) => {
 			sidebarPositions.set(sidebar.dataset.sidebarScroll!, sidebar.scrollTop);
 		});

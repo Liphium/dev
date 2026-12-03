@@ -1,0 +1,30 @@
+---
+import { mountFor } from "virtual:liphium-docs";
+import Article from "./Article.astro";
+
+export const prerender = true;
+
+export function getStaticPaths({ routePattern }) {
+	const mount = mountFor(routePattern);
+	const pages = Object.entries(mount.pages).map(([slug, load]) => ({
+		params: { slug: slug || undefined },
+		props: { load, mount },
+	}));
+	if (mount.firstSlug) pages.push({ params: { slug: undefined }, props: { mount } });
+	return pages;
+}
+
+const { load, mount } = Astro.props;
+if (!load) return Astro.redirect(`${mount.linkPrefix}/${mount.firstSlug}`);
+const { default: Content, frontmatter = {} } = await load();
+const title = frontmatter.title ?? "Documentation";
+const summary = frontmatter.description;
+const Shell = mount.layout;
+const docsKey = (mount.route || mount.base).slice(1) || "default";
+---
+
+<Shell title={mount.siteTitle ? `${title} - ${mount.siteTitle}` : title} {summary} language="en" nav={mount.nav} home={mount.linkPrefix || "/"}>
+	<Article {docsKey} pageTitle={title} linkPrefix={mount.linkPrefix} searchPath={import.meta.env.DEV ? undefined : mount.searchPath} searchBase={mount.base + "/"} sections={mount.sections}>
+		<Content />
+	</Article>
+</Shell>

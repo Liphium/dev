@@ -1,23 +1,25 @@
 ---
-import { getLangFromUrl, useTranslations } from "../i18n/utils";
-import NavComponent from "./Nav.svelte";
+import NavComponent from "@liphium/docs/Nav.svelte";
+import favicon from "../assets/favicon.png";
+import { getLangFromUrl, getLocalUrl, useTranslations } from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
-const currentPath = Astro.url.pathname;
 const t = useTranslations(lang);
-
-const translations = {
-	name: t("nav.name"),
-	magic: t("nav.magic"),
-	neoroute: t("nav.neoroute"),
-	main: t("nav.main"),
-	github: t("nav.github"),
-};
+const currentPath = Astro.url.pathname;
+const links = [
+	{
+		name: t("nav.neoroute"),
+		link: getLocalUrl(lang, "/neoroute/getting-started/introduction"),
+		current: currentPath.includes("/neoroute/"),
+	},
+	{
+		name: t("nav.magic"),
+		link: getLocalUrl(lang, "/magic/getting-started/introduction"),
+		current: currentPath.includes("/magic/"),
+	},
+	{ name: t("nav.main"), link: "https://liphium.com", current: false },
+	{ name: t("nav.github"), link: "https://github.com/Liphium", current: false },
+];
 ---
 
-<NavComponent
-	lang={lang}
-	currentPath={currentPath}
-	translations={translations}
-	client:load
-/>
+<NavComponent title={t("nav.name")} href="/" logo={favicon.src} {links} client:load />
