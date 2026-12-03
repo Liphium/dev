@@ -20,10 +20,11 @@ const { default: Content, frontmatter = {} } = await load();
 const title = frontmatter.title ?? "Documentation";
 const summary = frontmatter.description;
 const Shell = mount.layout;
+const docsKey = (mount.route || mount.base).slice(1) || "default";
 ---
 
 <Shell title={mount.siteTitle ? `${title} - ${mount.siteTitle}` : title} {summary} language="en" nav={mount.nav} home={mount.linkPrefix || "/"}>
-	<Article pageTitle={title} linkPrefix={mount.linkPrefix} searchPath={import.meta.env.DEV ? undefined : mount.searchPath} searchBase={mount.base + "/"} sections={mount.sections}>
+	<Article {docsKey} pageTitle={title} linkPrefix={mount.linkPrefix} searchPath={import.meta.env.DEV ? undefined : mount.searchPath} searchBase={mount.base + "/"} sections={mount.sections}>
 		<Content />
 	</Article>
 </Shell>

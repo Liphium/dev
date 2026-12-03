@@ -1,7 +1,7 @@
 ---
 import Panel from "./Panel.svelte";
 
-const { pageTitle, linkPrefix, searchPath, searchBase, sections } = Astro.props;
+const { docsKey, pageTitle, linkPrefix, searchPath, searchBase, sections } = Astro.props;
 ---
 
 <script>
@@ -77,8 +77,8 @@ const { pageTitle, linkPrefix, searchPath, searchBase, sections } = Astro.props;
 	</>
 )}
 
-<Panel {linkPrefix} {searchPath} {searchBase} {sections} currentPath={Astro.url.pathname} client:load>
-	<div data-docs-software={linkPrefix} class="flex items-center justify-center overflow-x-hidden min-w-0">
+<Panel {docsKey} {linkPrefix} {searchPath} {searchBase} {sections} currentPath={Astro.url.pathname} client:load>
+	<div data-docs-software={docsKey} class="flex items-center justify-center overflow-x-hidden min-w-0">
 		<div
 			class="flex flex-col gap-2 font-mono max-w-4xl w-full prose-spec min-w-0"
 		>

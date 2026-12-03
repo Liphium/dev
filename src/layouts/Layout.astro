@@ -31,8 +31,6 @@ const { language, title, summary } = Astro.props;
 </html>
 
 <script>
-	import type { TransitionBeforeSwapEvent } from "astro:transitions/client";
-
 	const sidebarPositions = new Map<string, number>();
 	const sidebars = () => document.querySelectorAll<HTMLElement>("[data-sidebar-scroll]");
 	const restoreSidebarScroll = () => {
@@ -41,8 +39,7 @@ const { language, title, summary } = Astro.props;
 		});
 	};
 
-	document.addEventListener("astro:before-swap", (event) => {
-		(event as TransitionBeforeSwapEvent).viewTransition.skipTransition();
+	document.addEventListener("astro:before-swap", () => {
 		sidebars().forEach((sidebar) => {
 			sidebarPositions.set(sidebar.dataset.sidebarScroll!, sidebar.scrollTop);
 		});

@@ -22,6 +22,7 @@
 	}
 
 	interface Props {
+		docsKey: string;
 		searchPath?: string;
 		searchBase: string;
 		linkPrefix: string;
@@ -30,7 +31,7 @@
 		currentPath: string;
 	}
 
-	let { searchPath, searchBase, linkPrefix, children, sections, currentPath }: Props =
+	let { docsKey, searchPath, searchBase, linkPrefix, children, sections, currentPath }: Props =
 		$props();
 
 	const processedSections: ProcessedSection[] = $derived(
@@ -156,8 +157,9 @@
 <div class="flex w-full justify-center">
 	<div class="flex w-full max-w-6xl px-4 font-mono text-bg-100">
 		{#if searchPath}
-			<pagefind-config bundle-path={searchPath} base-url={searchBase}></pagefind-config>
+			<pagefind-config instance={docsKey} bundle-path={searchPath} base-url={searchBase}></pagefind-config>
 			<pagefind-modal
+				instance={docsKey}
 				reset-on-close="true"
 				bind:this={modalEl}
 				id="docs-search-modal"
@@ -179,7 +181,7 @@
 
 				<!-- Sidebar content -->
 				<div
-					data-sidebar-scroll={`${linkPrefix}:desktop`}
+					data-sidebar-scroll={`${docsKey}:desktop`}
 					class="sidebar-scroll flex w-full flex-col gap-8 font-mono overflow-y-auto pr-10"
 				>
 					<div class="flex w-full flex-col gap-6 py-4">
