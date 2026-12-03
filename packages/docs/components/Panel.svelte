@@ -56,8 +56,13 @@
 	let searchOpen = $state(false);
 	let modalEl: any;
 
-	function openSearch() {
-		modalEl?.open?.();
+	async function openSearch() {
+		const modal = modalEl;
+		if (!modal) return;
+		// The search bundle can load after Svelte hydrates the trigger.
+		await customElements.whenDefined("pagefind-modal");
+		if (!modal.isConnected) return;
+		modal.open();
 		searchOpen = true;
 	}
 
