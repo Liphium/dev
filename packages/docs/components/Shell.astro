@@ -1,0 +1,32 @@
+---
+import "../style.css";
+import Footer from "./Footer.astro";
+
+const { title, summary, nav, home } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="color-scheme" content="dark" />
+		<meta name="description" content={summary} />
+		<title>{title} - {nav.title}</title>
+	</head>
+	<body class="flex min-h-screen flex-col bg-bg-800">
+		<header class="sticky top-1 z-10 mx-auto max-w-full px-4 py-2">
+			<nav aria-label="Main navigation" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-3xl border-2 border-bg-500 px-4 py-2 font-mono text-sm text-bg-100 backdrop-blur-2xl sm:text-base">
+				<a href={nav.href ?? home} class="flex items-center gap-2 font-bold hover:text-p-blue-100">
+					{nav.logo && <img src={nav.logo} alt="" class="h-5 w-5 rounded-sm" />}
+					{nav.title}
+				</a>
+				{nav.links.map(({ name, link }) => (
+					<a href={link} class="hover:text-p-blue-100">{name}</a>
+				))}
+			</nav>
+		</header>
+		<main class="grow"><slot /></main>
+		<Footer />
+	</body>
+</html>

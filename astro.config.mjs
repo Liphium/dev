@@ -1,33 +1,17 @@
-// @ts-check
+import docs from "@liphium/docs";
 import { defineConfig } from "astro/config";
 
-import tailwindcss from "@tailwindcss/vite";
-
-import svelte from "@astrojs/svelte";
-
-import mdx from "@astrojs/mdx";
-import { unified } from "@astrojs/markdown-remark";
-import codeTabs from "./src/plugins/code-tabs";
-import rehypeRaw from "rehype-raw";
-import rehypePrettyCode from "rehype-pretty-code";
-
-// https://astro.build/config
 export default defineConfig({
 	i18n: {
 		locales: ["en"],
 		defaultLocale: "en",
 	},
-	integrations: [svelte(), mdx()],
-	markdown: {
-		processor: unified({
-			remarkPlugins: [codeTabs],
-			rehypePlugins: [
-				rehypeRaw,
-				[rehypePrettyCode, { theme: "github-dark", keepBackground: false }],
+	integrations: [
+		docs({
+			mounts: [
+				{ route: "/magic", content: "src/content/magic/en", layout: "src/components/Wrapper.astro", siteTitle: "Magic Docs" },
+				{ route: "/neoroute", content: "src/content/neoroute/en", layout: "src/components/Wrapper.astro", siteTitle: "Neoroute Docs" },
 			],
 		}),
-	},
-	vite: {
-		plugins: [tailwindcss()],
-	},
+	],
 });

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { Menu, Search, X } from "@lucide/svelte";
 	import { onMount } from "svelte";
 	import type { Snippet } from "svelte";
 
@@ -15,7 +14,6 @@
 
 	interface Section {
 		name: string;
-		linkPrefix: string;
 		links: LinkItem[];
 	}
 
@@ -24,14 +22,15 @@
 	}
 
 	interface Props {
-		software: string;
+		searchPath?: string;
+		searchBase: string;
 		linkPrefix: string;
 		children: Snippet;
 		sections: Section[];
 		currentPath: string;
 	}
 
-	let { software, linkPrefix, children, sections, currentPath }: Props =
+	let { searchPath, searchBase, linkPrefix, children, sections, currentPath }: Props =
 		$props();
 
 	const processedSections: ProcessedSection[] = $derived(
@@ -62,7 +61,7 @@
 	}
 
 	function handleSearchKeydown(e: KeyboardEvent) {
-		if (e.key.toLowerCase() === "/") {
+		if (searchPath && e.key === "/") {
 			const target = e.target as HTMLElement;
 			if (
 				target.tagName === "INPUT" ||
@@ -141,7 +140,10 @@
 		aria-expanded={searchOpen}
 		class="flex items-center w-full gap-2 rounded-lg border-2 border-bg-500 bg-bg-700 p-2 font-mono text-sm text-bg-300 transition-colors hover:border-bg-300 hover:text-bg-100 cursor-pointer"
 	>
-		<Search class="h-4 w-4 shrink-0 text-bg-300" />
+		<svg class="h-4 w-4 shrink-0 text-bg-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+			<circle cx="11" cy="11" r="7" />
+			<path d="m16 16 4 4" />
+		</svg>
 		<span class="flex-1 truncate text-left">Search</span>
 		<kbd
 			class="hidden shrink-0 rounded border border-bg-500 bg-bg-600 px-1.5 py-0.5 text-xs text-bg-300 sm:inline"
@@ -153,14 +155,15 @@
 
 <div class="flex w-full justify-center">
 	<div class="flex w-full max-w-6xl px-4 font-mono text-bg-100">
-		<pagefind-config bundle-path="/pagefind/{software}/"></pagefind-config>
-
-		<pagefind-modal
-			reset-on-close="true"
-			bind:this={modalEl}
-			id="docs-search-modal"
-			data-pf-theme="dark"
-		></pagefind-modal>
+		{#if searchPath}
+			<pagefind-config bundle-path={searchPath} base-url={searchBase}></pagefind-config>
+			<pagefind-modal
+				reset-on-close="true"
+				bind:this={modalEl}
+				id="docs-search-modal"
+				data-pf-theme="dark"
+			></pagefind-modal>
+		{/if}
 
 		<!-- Desktop Navigation sidebar -->
 		<div
@@ -168,13 +171,15 @@
 		>
 			<div class="flex h-full w-full flex-col">
 				<!-- Search trigger -->
-				<div class="flex w-full pt-4 pr-10">
-					{@render searchTrigger()}
-				</div>
+				{#if searchPath}
+					<div class="flex w-full pt-4 pr-10">
+						{@render searchTrigger()}
+					</div>
+				{/if}
 
 				<!-- Sidebar content -->
 				<div
-					data-sidebar-scroll={`${software}:desktop`}
+					data-sidebar-scroll={`${linkPrefix}:desktop`}
 					class="sidebar-scroll flex w-full flex-col gap-8 font-mono overflow-y-auto pr-10"
 				>
 					<div class="flex w-full flex-col gap-6 py-4">
@@ -189,7 +194,7 @@
 
 								{#each section.links as link}
 									<a
-										class={`w-max border-b-2 transition-colors ${currentPath.includes(link.link) ? "border-bg-100 text-bg-100" : "border-transparent text-bg-200"} hover:border-b-2 hover:border-bg-100`}
+										class={`w-max border-b-2 transition-colors ${currentPath.replace(/\/$/, "") === link.href.replace(/\/$/, "") ? "border-bg-100 text-bg-100" : "border-transparent text-bg-200"} hover:border-b-2 hover:border-bg-100`}
 										href={link.href}
 										target={link.external
 											? "_blank"
@@ -248,9 +253,11 @@
 	>
 		<div class="flex h-full w-full flex-col">
 			<!-- Search trigger -->
-			<div class="p-6 pb-3">
-				{@render searchTrigger()}
-			</div>
+			{#if searchPath}
+				<div class="p-6 pb-3">
+					{@render searchTrigger()}
+				</div>
+			{/if}
 
 			<!-- Links -->
 			<div bind:this={mobileSidebarScroll} class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-6">
@@ -266,7 +273,7 @@
 							{#each section.links as link}
 								<a
 									onclick={closeSidebar}
-									class={`w-max border-b-2 transition-colors ${currentPath.includes(link.link) ? "border-bg-100 text-bg-100" : "border-transparent text-bg-200"} hover:border-b-2 hover:border-bg-100`}
+									class={`w-max border-b-2 transition-colors ${currentPath.replace(/\/$/, "") === link.href.replace(/\/$/, "") ? "border-bg-100 text-bg-100" : "border-transparent text-bg-200"} hover:border-b-2 hover:border-bg-100`}
 									href={link.href}
 									target={link.external
 										? "_blank"
@@ -297,11 +304,13 @@
 		? "Close documentation sidebar"
 		: "Open documentation sidebar"}
 >
-	{#if isSidebarOpen}
-		<X class="transition-opacity duration-300" />
-	{:else}
-		<Menu class="transition-opacity duration-300" />
-	{/if}
+	<svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+		{#if isSidebarOpen}
+			<path d="m6 6 12 12M18 6 6 18" />
+		{:else}
+			<path d="M4 6h16M4 12h16M4 18h16" />
+		{/if}
+	</svg>
 </button>
 
 <style>
