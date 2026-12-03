@@ -63,13 +63,13 @@
 	class="hidden md:flex justify-center sticky top-1 left-0 z-10 px-4 py-2 pointer-events-none"
 >
 	<div
-		class="flex items-center gap-6 pointer-events-auto rounded-full border-2 border-bg-500 px-4 py-2 font-mono text-bg-100 backdrop-blur-2xl"
+		class="flex items-center gap-6 pointer-events-auto rounded-full border-2 border-bg-500 px-4 py-[9px] font-mono text-bg-100 backdrop-blur-2xl"
 	>
 		<!-- Logo and brand -->
 		<div class="flex items-center gap-2">
 			<img src={favicon.src} alt="Logo" class="w-5 h-5 rounded-sm" />
 			<a
-				class="border-b-2 border-transparent font-bold hover:border-bg-100 transition-colors"
+				class="nav-pill-link font-bold"
 				href="/">{translations.name}</a
 			>
 		</div>
@@ -77,7 +77,9 @@
 		<!-- Desktop navigation links -->
 		{#each links as link}
 			<a
-				class={`border-b-2 transition-colors ${isSelected(link.link) ? "border-p-blue-100 text-p-blue-100" : "border-transparent"} hover:border-bg-100`}
+				class="nav-pill-link"
+				class:text-p-blue-100={isSelected(link.link)}
+				class:current={isSelected(link.link)}
 				href={link.link}
 			>
 				{link.name}
@@ -89,13 +91,13 @@
 <!-- Mobile nav -->
 <div class="md:hidden sticky top-2 left-0 z-50 px-4 py-2">
 	<div
-		class="flex w-full items-center justify-between rounded-full border-2 border-bg-500 px-4 py-2 font-mono text-bg-100 backdrop-blur-2xl"
+		class="flex w-full items-center justify-between rounded-full border-2 border-bg-500 px-4 py-[9px] font-mono text-bg-100 backdrop-blur-2xl"
 	>
 		<!-- Logo and brand -->
 		<div class="flex items-center gap-2">
 			<img src={favicon.src} alt="Logo" class="w-5 h-5 rounded-sm" />
 			<a
-				class="border-b-2 border-transparent font-bold hover:border-bg-100 transition-colors"
+				class="nav-pill-link font-bold"
 				href="/">{translations.name}</a
 			>
 		</div>
@@ -154,3 +156,23 @@
 		{/each}
 	</div>
 </div>
+
+<style>
+	.nav-pill-link {
+		position: relative;
+	}
+
+	.nav-pill-link::after {
+		position: absolute;
+		inset: auto 0 -2px;
+		height: 2px;
+		background: currentColor;
+		opacity: 0;
+		content: "";
+		transition: opacity 150ms;
+	}
+
+	.nav-pill-link:is(:hover, :focus-visible, .current)::after {
+		opacity: 1;
+	}
+</style>
