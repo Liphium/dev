@@ -1,5 +1,5 @@
 import { globSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import mdx from "@astrojs/mdx";
 import svelte from "@astrojs/svelte";
@@ -113,6 +113,20 @@ export default function docs(options = {}) {
 							{
 								name: moduleId,
 								resolveId: (id) => id === moduleId ? resolvedId : undefined,
+								configureServer(server) {
+									// The virtual module tracks existing file imports. New or removed
+									// articles also change the set of prerendered routes.
+									let restart;
+									const onFileListChange = (path) => {
+										if (!/\.mdx?$/.test(path) || !mounts.some(({ content }) => path.startsWith(content + sep))) return;
+										clearTimeout(restart);
+										restart = setTimeout(() => {
+											server.restart().catch((error) => server.config.logger.error(String(error)));
+										}, 100);
+									};
+									server.watcher.on("add", onFileListChange).on("unlink", onFileListChange);
+									server.watcher.add(mounts.map(({ content }) => content));
+								},
 								load(id) {
 									if (id !== resolvedId) return;
 									const nav = needsNav ? readJson(navFile) : null;
