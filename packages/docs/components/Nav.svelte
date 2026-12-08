@@ -133,7 +133,7 @@
 		color: var(--color-p-blue-100);
 	}
 
-	a:is(:hover, :focus-visible) {
+	a:not([aria-current="page"]):is(:hover, :focus-visible) {
 		color: var(--color-bg-100);
 	}
 
