@@ -11,6 +11,10 @@
 				"link": "/getting-started/frequently-asked"
 			},
 			{
+				"name": "Changelog",
+				"link": "/getting-started/changelog"
+			},
+			{
 				"name": "Concepts",
 				"link": "/getting-started/concepts"
 			}

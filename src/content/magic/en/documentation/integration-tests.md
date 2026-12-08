@@ -51,6 +51,16 @@ What you can now do:
 - You can call scripts you have created to simplify some of your tests (as any other function).
   - If your scripts need the **Magic runner**, read below.
 
+### Why are containers kept alive?
+
+Since Magic **v4.2.0** we started keeping containers alive to improve performance. They are still completely wiped, just with implementations depending on what kind of service it is.
+
+You can turn this keep alive functionality off by deactivating the `m-keep-alive` flag:
+
+```sh
+go test [path] -m-keep-alive=false
+```
+
 ## The runtime
 
 You may want to know more about how Magic runs your tests internally, since we of course also spin up all of your services, like when you do `go run .` normally.
@@ -61,7 +71,7 @@ Magic has [profiles](/magic/getting-started/concepts#profiles) that allow you to
 
 **Hint:** You can use `ctx.Profile()` to check which profile is currently being used in your `PlanDeployment` function in the config. This allows you to also set different environment variables specifically for testing by simply checking `ctx.Profile() == "test-default"`.
 
-The only exception is that in this test profile all of your containers are **deleted** before your tests run, we do this to give you a predictable testing environment. **This is not done before every test, just before ALL of your tests within the same module run**.
+The only exception is that in this test profile all of the data in your containers is **cleared** before your tests run, we do this to give you a predictable testing environment. **This is not done before every test, just before ALL of your tests within the same module run**.
 
 ### What this means
 
@@ -81,9 +91,12 @@ magic.GetTestRunner()
 
 ### Convenient methods
 
-One of the things you may wanna do with it is, for example, drop all of the tables in your test database. For this reason, the runner provides you with some convenient methods:
+One of the things you may wanna do with it is, for example, drop all of the tables in your test database. For this reason, the runner provides you with a nice method:
 
-- `runner.DropTables()` will drop all tables in all databases (the tables themselves are removed).
-- `runner.ClearTables()` will clear all tables in all databases. It just truncates the content of the tables, they won't be dropped.
+```go
+runner.RunInstruction(mconfig.InstructionReset)
+```
+
+You can find a list of all instructions in [Magic concepts](/magic/getting-started/concepts#instructions). All of our official drivers also specify which instructions they implement. Be sure to check those pages, too.
 
 If there is still anything you don't understand about Magic's testing runtime, let us know and we'll expand this section and, of course, hopefully explain it to you in a better way. If there is some functionality you are missing, you can always create feature requests in our repository.

@@ -136,15 +136,9 @@ func init() {
 
 ## Instructions
 
-Instructions are Magic's standard to clearing state or performing other basic operations on all containers at once. This is mainly used for executing large scale clears during testing at the moment. Through this system, we can make sure you can easily clear all your state at once so users of Magic won't have to remember different functions by driver.
+Instructions are Magic's standard to clearing state or performing other basic operations on all containers at once. Through this system, we can make sure you can easily clear all your state at once so users of Magic won't have to remember different functions by driver. It's also used by our test runner to clear your state, so **please implement at least the reset instruction**. It's called before every test run to clear container state.
 
-Below is a table of all instructions that currently exist. Depending on the kind of service you're creating, it may make sense to implement them / simply ignore them.
-
-| Instruction                    | Description                                                                                  |
-| ------------------------------ | -------------------------------------------------------------------------------------------- |
-| mconfig.InstructionDropTables  | Should drop all tables in a database                                                         |
-| mconfig.InstructionClearTables | Should clear all tables in the database (but not delete the actual table)                    |
-| mconfig.InstructionClearFiles  | Should clear only file/object storage on the service, leaving databases and caches untouched |
+See the [instructions table](/magic/getting-started/concepts#instructions) for the full list of available instructions. Depending on the kind of driver you're creating, it may make sense to implement them or simply ignore them in `HandleInstruction`.
 
 You can also contribute new instructions if you feel like anything is missing, please [create an issue](https://github.com/Liphium/magic/issues) first in case you want to.
 

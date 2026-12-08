@@ -61,7 +61,11 @@ To connect to a database managed by this driver (for example with the [SurrealDB
 
 ## Instructions
 
-The SurrealDB driver supports Magic's [instruction system](/magic/documentation/custom-drivers#instructions) for managing table data during tests. Both clearing tables and dropping all tables are supported:
+The SurrealDB driver supports Magic's [instruction system](/magic/getting-started/concepts#instructions) for managing table data during tests:
 
-- **Clear tables**: Deletes all records from every table in all managed namespaces/databases, while keeping the table definitions (schema) intact.
-- **Drop tables**: Removes all table definitions entirely, leaving nothing behind.
+| Instruction                      | Supported | Behavior                                                                                                                              |
+| -------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `mconfig.InstructionDropTables`  | Yes       | Removes all table definitions (`REMOVE TABLE`) across all managed namespaces and databases, leaving nothing behind.                   |
+| `mconfig.InstructionClearTables` | Yes       | Deletes all records from every table across all managed namespaces and databases while keeping the table definitions (schema) intact. |
+| `mconfig.InstructionClearFiles`  | No        | Ignored.                                                                                                                              |
+| `mconfig.InstructionReset`       | Yes       | Removes all table definitions across all managed namespaces and databases (same as `InstructionDropTables`).                          |

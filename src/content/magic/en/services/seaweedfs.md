@@ -52,4 +52,11 @@ While some values might seem predictable, it's still **best practice** to use th
 
 ## Instructions
 
-The SeaweedFS driver supports Magic's [instruction system](/magic/documentation/custom-drivers#instructions) to clear all files. Only `mconfig.InstructionClearFiles` is supported.
+The SeaweedFS driver supports Magic's [instruction system](/magic/getting-started/concepts#instructions) to clear all stored files during tests:
+
+| Instruction | Supported | Behavior |
+| --- | --- | --- |
+| `mconfig.InstructionDropTables` | No | Ignored. |
+| `mconfig.InstructionClearTables` | No | Ignored. |
+| `mconfig.InstructionClearFiles` | Yes | Deletes and recreates all buckets managed by the driver, removing all stored files. |
+| `mconfig.InstructionReset` | Yes | Deletes and recreates all buckets managed by the driver (same as `InstructionClearFiles`). |

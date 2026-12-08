@@ -39,4 +39,11 @@ While some values might seem predictable, it's still **best practice** to use th
 
 ## Instructions
 
-The Redis driver supports Magic's [instruction system](/magic/documentation/custom-drivers#instructions) to clear all data. Both "clear tables" and "drop tables" (methods on the runner) will lead to the entire Redis data being dropped.
+The Redis driver supports Magic's [instruction system](/magic/getting-started/concepts#instructions) to clear all data during tests:
+
+| Instruction | Supported | Behavior |
+| --- | --- | --- |
+| `mconfig.InstructionDropTables` | Yes | Runs `FLUSHALL` to delete all data in Redis. |
+| `mconfig.InstructionClearTables` | Yes | Runs `FLUSHALL` to delete all data in Redis (since Redis has no table schemas). |
+| `mconfig.InstructionClearFiles` | No | Ignored. |
+| `mconfig.InstructionReset` | Yes | Runs `FLUSHALL` to delete all data in Redis. |
