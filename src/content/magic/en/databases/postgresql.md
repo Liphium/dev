@@ -60,4 +60,11 @@ If you're wondering what the database name will be, that's just the thing you pa
 
 ## Instructions
 
-The PostgreSQL driver supports Magic's [instruction system](/magic/documentation/custom-drivers#instructions) for managing table data during tests. Both clearing tables and dropping all tables are supported.
+The PostgreSQL driver supports Magic's [instruction system](/magic/getting-started/concepts#instructions) for managing table data during tests:
+
+| Instruction | Supported | Behavior |
+| --- | --- | --- |
+| `mconfig.InstructionDropTables` | Yes | Drops all tables in all managed databases. |
+| `mconfig.InstructionClearTables` | Yes | Clears all rows from every table in all managed databases while keeping table schemas intact. |
+| `mconfig.InstructionClearFiles` | No | Ignored. |
+| `mconfig.InstructionReset` | Yes | Drops all tables in all managed databases (same as `InstructionDropTables`). |
