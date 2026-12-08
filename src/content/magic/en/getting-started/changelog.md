@@ -7,7 +7,7 @@ In case important things about Magic are changed, we'll mention them in a big ch
 
 ## v4.2.0
 
-We've made test runs significantly faster in this release by re-using containers for testing. This means, just like normal startup, containers will stay open in the background until you shut them down manually using Docker. Keep reading to learn what this affects.
+We've made test runs significantly faster in this release by re-using containers for testing. This means, just like normal startup, containers will stay started in the background until you shut them down manually using Docker. Keep reading to learn what this affects.
 
 For drivers, this requires the new `service:reset` instruction to be implemented by service drivers for them to work properly with this release. Otherwise containers might stay stale from previous test runs. All of our official drivers already do this properly. On the other hand, we generally also recommend you clean the services you need in front of each test anyway since adding other tests might cause it to break otherwise.
 
